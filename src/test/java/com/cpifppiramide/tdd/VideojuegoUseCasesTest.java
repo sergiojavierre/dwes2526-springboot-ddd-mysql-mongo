@@ -2,6 +2,7 @@ package com.cpifppiramide.tdd;
 
 import com.cpifppiramide.tdd.generos.application.GeneroUseCases;
 import com.cpifppiramide.tdd.generos.domain.Genero;
+import com.cpifppiramide.tdd.generos.infrastructure.db.GeneroRepositoryMongoDB;
 import com.cpifppiramide.tdd.generos.infrastructure.db.GeneroRepositoryMySQL;
 import com.cpifppiramide.tdd.videojuegos.application.VideojuegoUseCases;
 import com.cpifppiramide.tdd.videojuegos.domain.Videojuego;
@@ -21,7 +22,7 @@ public class VideojuegoUseCasesTest {
     private VideojuegoUseCases videojuegoUseCases;
 
     public VideojuegoUseCasesTest() {
-        this.videojuegoUseCases = new VideojuegoUseCases(new VideojuegoRepositoryMySQL());
+        this.videojuegoUseCases = new VideojuegoUseCases(new VideojuegoRepositoryMySQL(), new GeneroRepositoryMongoDB());
     }
 
     @BeforeAll

@@ -1,5 +1,6 @@
 package com.cpifppiramide.tdd.videojuegos.infrastructure;
 
+import com.cpifppiramide.tdd.generos.infrastructure.db.GeneroRepositoryMongoDB;
 import com.cpifppiramide.tdd.videojuegos.application.VideojuegoUseCases;
 import com.cpifppiramide.tdd.videojuegos.domain.Videojuego;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +16,7 @@ public class VideojuegosRestController {
     private VideojuegoUseCases videojuegoUseCases;
 
     public VideojuegosRestController(){
-        this.videojuegoUseCases = new VideojuegoUseCases(new VideojuegoRepositoryMySQL());
+        this.videojuegoUseCases = new VideojuegoUseCases(new VideojuegoRepositoryMySQL(), new GeneroRepositoryMongoDB());
     }
 
     @GetMapping("/api/videojuegos")

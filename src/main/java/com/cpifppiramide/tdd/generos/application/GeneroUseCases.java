@@ -17,8 +17,8 @@ public class GeneroUseCases {
         this.generoRepository.reset();
     }
 
-    public void save(Genero genero){
-        this.generoRepository.save(genero);
+    public Genero save(Genero genero){
+        return this.generoRepository.save(genero);
     }
 
     public List<Genero> list(){

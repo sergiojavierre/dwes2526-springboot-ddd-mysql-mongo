@@ -3,6 +3,7 @@ package com.cpifppiramide.tdd.generos.infrastructure.db;
 import com.cpifppiramide.tdd.context.MySQLDBConnection;
 import com.cpifppiramide.tdd.generos.domain.Genero;
 import com.cpifppiramide.tdd.generos.domain.GeneroRepository;
+import com.cpifppiramide.tdd.videojuegos.domain.Videojuego;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -24,7 +25,7 @@ public class GeneroRepositoryMySQL implements GeneroRepository {
     }
 
     @Override
-    public void save(Genero genero) {
+    public Genero save(Genero genero) {
         String query = "insert into generos values (?)";
         try {
             PreparedStatement statement = MySQLDBConnection.getInstance().prepareStatement(query);
@@ -33,6 +34,12 @@ public class GeneroRepositoryMySQL implements GeneroRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        return genero;
+    }
+
+    @Override
+    public void add(Videojuego videojuego) {
+        // no hace falta implementarlo ya que existe la clave foránea en el videojuego que apunta al género
     }
 
     @Override
